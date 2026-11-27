@@ -1,0 +1,11 @@
+import app from './app.js';
+import { env } from './config/env.js';
+import { connectDB } from './config/db.js';
+
+try {
+  await connectDB();
+} catch (e) {
+  console.error('MongoDB connection failed:', e.message);
+  process.exit(1);
+}
+app.listen(env.PORT, () => console.log(`API listening on http://localhost:${env.PORT}`));

@@ -1,0 +1,35 @@
+{
+  "model_version": "pima-logistic-4eddd5b2b646",
+  "trained_at": "2026-11-27T17:58:12.216616+00:00",
+  "source": "OpenML dataset 37 (Pima Indians Diabetes; original UCI dataset)",
+  "dataset_rows": 768,
+  "dataset_sha256": "4eddd5b2b64679e8888348e306520a393d6a28e1ddc9643cfb76fc5d912d6d40",
+  "feature_names": [
+    "pregnancies",
+    "glucose",
+    "bloodPressure",
+    "skinThickness",
+    "insulin",
+    "bmi",
+    "diabetesPedigreeFunction",
+    "age"
+  ],
+  "evaluation": {
+    "test_rows": 192,
+    "roc_auc": 0.8232835820895522,
+    "accuracy_at_0_5": 0.75,
+    "sensitivity_at_0_5": 0.7014925373134329,
+    "precision_at_0_5": 0.6266666666666667,
+    "confusion_matrix_at_0_5": [
+      [
+        97,
+        28
+      ],
+      [
+        20,
+        47
+      ]
+    ]
+  },
+  "scope_warning": "The historical source cohort is Pima women aged 21 and older. This model is not validated for other populations and is not a diagnosis."
+}
