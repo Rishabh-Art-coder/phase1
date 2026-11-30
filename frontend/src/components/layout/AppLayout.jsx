@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Activity, Bell, CalendarDays, FileText, HeartPulse, LayoutDashboard,
-  LogOut, Menu, MessageCircle, Settings2, ShieldCheck, Stethoscope, X,
+  LogOut, Menu, MessageCircle, Settings2, ShieldCheck, Stethoscope, UserRound, X,
 } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/AuthProvider.jsx';
@@ -69,6 +69,12 @@ export function AppLayout({ children }) {
                 <Icon size={18} /> {label}
               </NavLink>
             ))}
+            <NavLink to="/app/profile" onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
+              <UserRound size={18} /> My profile
+            </NavLink>
+            <NavLink to="/app/settings" onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
+              <Settings2 size={18} /> Settings
+            </NavLink>
             <NavLink to="/app/notifications" onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
               <Bell size={18} /> Notifications
             </NavLink>

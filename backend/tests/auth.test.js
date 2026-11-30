@@ -11,6 +11,20 @@ test('protected patient endpoints require an authenticated session', async () =>
   assert.equal(response.body.success, false);
 });
 
+test('profile, password, and notification broadcast endpoints require authentication', async () => {
+  const profile = await request(app).patch('/api/auth/profile').send({ name: 'Test User', email: 'test@example.com' });
+  const password = await request(app).put('/api/auth/password').send({ currentPassword: 'old-password', newPassword: 'new-password-123' });
+  const broadcast = await request(app).post('/api/notifications/broadcast').send({
+    audience: 'all',
+    title: 'Service update',
+    message: 'A new service update is available.',
+  });
+
+  assert.equal(profile.status, 401);
+  assert.equal(password.status, 401);
+  assert.equal(broadcast.status, 401);
+});
+
 test('registration rejects malformed input before database access', async () => {
   const response = await request(app).post('/api/auth/register').send({
     name: 'A',

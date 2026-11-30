@@ -3,7 +3,9 @@
 import hashlib
 import io
 import json
+import sys
 from datetime import datetime, timezone
+from importlib.metadata import version as package_version
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -93,6 +95,13 @@ def train() -> dict:
         "dataset_rows": int(features.shape[0]),
         "dataset_sha256": dataset_sha256,
         "feature_names": FEATURES,
+        "runtime_versions": {
+            "python": f"{sys.version_info.major}.{sys.version_info.minor}",
+            "numpy": package_version("numpy"),
+            "scipy": package_version("scipy"),
+            "scikit-learn": package_version("scikit-learn"),
+            "joblib": package_version("joblib"),
+        },
         "evaluation": metrics,
         "scope_warning": (
             "The historical source cohort is Pima women aged 21 and older. "

@@ -9,6 +9,8 @@ const PatientDashboard = lazy(() => import('./features/patient/PatientDashboard.
 const DoctorDashboard = lazy(() => import('./features/doctor/DoctorDashboard.jsx').then((module) => ({ default: module.DoctorDashboard })));
 const AdminDashboard = lazy(() => import('./features/admin/AdminDashboard.jsx').then((module) => ({ default: module.AdminDashboard })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage.jsx').then((module) => ({ default: module.NotificationsPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx').then((module) => ({ default: module.ProfilePage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage.jsx').then((module) => ({ default: module.SettingsPage })));
 
 function SessionGate() {
   const { user, loading } = useAuth();
@@ -35,6 +37,8 @@ function AppRoutes() {
       <Route path="/register" element={user ? <Navigate to="/app" replace /> : <AuthPage mode="register" />} />
       <Route path="/app" element={<SessionGate />}>
         <Route index element={<RoleHome />} />
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path=":section" element={<RoleHome />} />
         <Route path="notifications" element={<NotificationsPage />} />
       </Route>

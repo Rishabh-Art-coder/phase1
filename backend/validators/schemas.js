@@ -14,6 +14,22 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(128),
 });
 
+export const profileUpdateSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+});
+
+export const passwordChangeSchema = z.object({
+  currentPassword: z.string().min(1).max(128),
+  newPassword: z.string().min(10).max(128),
+});
+
+export const notificationBroadcastSchema = z.object({
+  audience: z.enum(['patients', 'doctors', 'all']),
+  title: z.string().trim().min(3).max(120),
+  message: z.string().trim().min(5).max(500),
+});
+
 export const glucoseSchema = z.object({
   value: z.number().finite().min(20).max(1000),
   context: z.enum(['fasting', 'before-meal', 'after-meal', 'bedtime', 'random']),

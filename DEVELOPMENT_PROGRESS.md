@@ -53,10 +53,13 @@ Rule: a box is ticked only after the feature is implemented AND tested.
 ## Validation record
 - Backend: `npm test` — 8 passed, 1 optional Mongo integration test skipped.
 - End-to-end: `npm run test:integration` — 1 passed against an isolated test database.
-- ML service: `pytest` — 6 passed.
+- ML service: `pytest` — 10 passed, 1 trained-artifact test skipped on this host
+  because Windows Application Control blocks the SciPy native runtime.
 - Frontend: `npm run build` — passed.
 - Live checks: owner admin login, MongoDB health, trained ML flow, and authenticated
   Gemini request — passed.
 
 Cloud deployment and clinical validation have not been performed. Local uploads
 and the narrow historical screening model are for project demonstration only.
+The trained-model inference path must be revalidated on a host that permits its
+SciPy native dependencies before deployment.

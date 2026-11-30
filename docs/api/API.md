@@ -18,6 +18,8 @@ and invite doctors from the admin dashboard. All role checks are server-side.
 | POST | `/auth/login` | Public, rate-limited | Sign in and set session cookie |
 | POST | `/auth/logout` | Public | Clear session cookie |
 | GET | `/auth/me` | Signed in | Return current public account |
+| PATCH | `/auth/profile` | Signed in | Update account name and email |
+| PUT | `/auth/password` | Signed in | Change password after verifying the current password |
 
 ## Patient
 
@@ -57,11 +59,15 @@ All admin endpoints require the admin role:
 - `GET /admin/users?role=patient|doctor|admin` — account list, no passwords.
 - `POST /admin/doctors` — create a doctor with a temporary password.
 - `PATCH /admin/users/:id/status` — enable or disable an account.
+- `POST /notifications/broadcast` — send an in-app notification to active
+  patients, doctors, or both. Body: `{ "audience": "patients|doctors|all",
+  "title": "...", "message": "..." }`.
 
 ## Notifications and assistant
 
 - `GET /notifications` and `PATCH /notifications/:id/read` are available to
   signed-in roles and return only the current user's notifications.
+- `POST /notifications/broadcast` is admin-only and returns the recipient count.
 - `POST /assistant` is patient-only and rate-limited. Body:
   `{ "message": "...", "consent": true }`. It sends only the supplied text to
   the configured provider, not the account ID. The API returns `503` if the

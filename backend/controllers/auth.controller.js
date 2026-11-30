@@ -5,7 +5,9 @@ import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ok } from '../utils/apiResponse.js';
 import { clearAuthCookie, setAuthCookie } from '../middleware/auth.js';
-import { loginSchema, parseBody, registerSchema } from '../validators/schemas.js';
+import {
+  loginSchema, parseBody, passwordChangeSchema, profileUpdateSchema, registerSchema,
+} from '../validators/schemas.js';
 
 function publicUser(user) {
   return {
@@ -51,6 +53,39 @@ export async function login(req, res) {
 
 export async function me(req, res) {
   return ok(res, { user: publicUser(req.user) });
+}
+
+export async function updateProfile(req, res) {
+  const input = parseBody(profileUpdateSchema, req.body);
+  const email = input.email.toLowerCase();
+  if (await User.exists({ email, _id: { $ne: req.user.id } })) {
+    throw new ApiError(409, 'An account with this email already exists.');
+  }
+
+  req.user.name = input.name;
+  req.user.email = email;
+  try {
+    await req.user.save();
+  } catch (error) {
+    if (error.code === 11000) throw new ApiError(409, 'An account with this email already exists.');
+    throw error;
+  }
+  return ok(res, { user: publicUser(req.user) }, 'Profile updated.');
+}
+
+export async function changePassword(req, res) {
+  const input = parseBody(passwordChangeSchema, req.body);
+  const user = await User.findById(req.user.id).select('+passwordHash');
+  if (!user || !(await bcrypt.compare(input.currentPassword, user.passwordHash))) {
+    throw new ApiError(401, 'Current password is incorrect.');
+  }
+  if (await bcrypt.compare(input.newPassword, user.passwordHash)) {
+    throw new ApiError(400, 'Choose a new password that is different from your current password.');
+  }
+
+  user.passwordHash = await bcrypt.hash(input.newPassword, 12);
+  await user.save();
+  return ok(res, null, 'Password updated.');
 }
 
 export function logout(_req, res) {

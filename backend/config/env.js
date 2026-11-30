@@ -31,8 +31,9 @@ if (parsed.data.NODE_ENV === 'production' && parsed.data.MONGODB_URI === undefin
   console.error('MONGODB_URI must be set in production');
   process.exit(1);
 }
-if (parsed.data.NODE_ENV === 'production' && parsed.data.ML_SERVICE_TOKEN.startsWith('dev-')) {
-  console.error('ML_SERVICE_TOKEN must be set to a secure value in production');
+if (parsed.data.NODE_ENV === 'production' &&
+  (parsed.data.ML_SERVICE_TOKEN.startsWith('dev-') || parsed.data.ML_SERVICE_TOKEN.length < 32)) {
+  console.error('ML_SERVICE_TOKEN must be at least 32 characters and non-development in production');
   process.exit(1);
 }
 if (parsed.data.NODE_ENV === 'production') {
