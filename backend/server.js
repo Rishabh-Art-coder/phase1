@@ -8,4 +8,4 @@ try {
   console.error('MongoDB connection failed:', e.message);
   process.exit(1);
 }
-app.listen(env.PORT, () => console.log(`API listening on http://localhost:${env.PORT}`));
+app.listen(env.PORT, "0.0.0.0", () => console.log(`API listening on http://localhost:${env.PORT}`));
