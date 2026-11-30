@@ -63,6 +63,12 @@ if (!mongoUri) {
     const admin = request.agent(app);
     const adminLogin = await admin.post('/api/auth/login').send({ email: `admin-${suffix}`, password: adminPassword });
     assert.equal(adminLogin.status, 200);
+    const ownerIdLogin = await request(app).post('/api/auth/login').send({
+      identifier: adminLogin.body.data.user.id,
+      password: adminPassword,
+    });
+    assert.equal(ownerIdLogin.status, 200);
+    assert.equal(ownerIdLogin.body.data.user.role, 'admin');
     const doctorResponse = await admin.post('/api/admin/doctors').send({
       name: 'Integration Doctor',
       email: `doctor-${suffix}`,

@@ -1,9 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
+import { loginSchema } from '../validators/schemas.js';
 
 process.env.NODE_ENV = 'test';
 const { default: app } = await import('../app.js');
+
+test('login accepts account IDs and remains compatible with email credentials', () => {
+  const password = 'secure-password';
+  const accountId = '507f1f77bcf86cd799439011';
+  assert.deepEqual(loginSchema.parse({ identifier: accountId, password }), { identifier: accountId, password });
+  assert.deepEqual(loginSchema.parse({ email: 'owner@example.test', password }), {
+    identifier: 'owner@example.test',
+    password,
+  });
+  assert.throws(() => loginSchema.parse({ identifier: 'owner', password }));
+});
 
 test('protected patient endpoints require an authenticated session', async () => {
   const response = await request(app).get('/api/patient/dashboard');

@@ -15,7 +15,7 @@ and invite doctors from the admin dashboard. All role checks are server-side.
 |---|---|---|---|
 | GET | `/health` | Public | API and MongoDB connection status |
 | POST | `/auth/register` | Public, rate-limited | Create patient account |
-| POST | `/auth/login` | Public, rate-limited | Sign in and set session cookie |
+| POST | `/auth/login` | Public, rate-limited | Sign in with email or account ID and set session cookie |
 | POST | `/auth/logout` | Public | Clear session cookie |
 | GET | `/auth/me` | Signed in | Return current public account |
 | PATCH | `/auth/profile` | Signed in | Update account name and email |

@@ -42,7 +42,9 @@ export async function register(req, res) {
 
 export async function login(req, res) {
   const input = parseBody(loginSchema, req.body);
-  const user = await User.findOne({ email: input.email.toLowerCase() }).select('+passwordHash');
+  const user = /^[a-f\d]{24}$/i.test(input.identifier)
+    ? await User.findById(input.identifier).select('+passwordHash')
+    : await User.findOne({ email: input.identifier.toLowerCase() }).select('+passwordHash');
   if (!user || !(await bcrypt.compare(input.password, user.passwordHash))) {
     throw new ApiError(401, 'Email or password is incorrect.');
   }

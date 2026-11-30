@@ -7,7 +7,7 @@ export function AuthPage({ mode }) {
   const isRegister = mode === 'register';
   const { login, register, sessionError } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [form, setForm] = useState({ name: '', email: '', identifier: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -21,7 +21,7 @@ export function AuthPage({ mode }) {
     setError('');
     try {
       if (isRegister) await register(form);
-      else await login({ email: form.email, password: form.password });
+      else await login({ identifier: form.identifier, password: form.password });
       navigate('/app', { replace: true });
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Request nahi ho saka. Connection check karein.');
@@ -55,8 +55,8 @@ export function AuthPage({ mode }) {
                 <input className="field-input" name="name" value={form.name} onChange={update} minLength="2" maxLength="100" autoComplete="name" required />
               </label>
             )}
-            <label className="field-label">Email
-              <input className="field-input" type="email" name="email" value={form.email} onChange={update} autoComplete="email" required />
+            <label className="field-label">Email or account ID
+              <input className="field-input" name="identifier" value={form.identifier} onChange={update} autoComplete="username" required />
             </label>
             <label className="field-label">Password
               <input className="field-input" type="password" name="password" value={form.password} onChange={update} minLength={isRegister ? 10 : 1} autoComplete={isRegister ? 'new-password' : 'current-password'} required />

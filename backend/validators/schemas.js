@@ -10,9 +10,20 @@ export const registerSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().email().max(254),
+  identifier: z.string().trim().max(254).optional(),
+  email: z.string().trim().max(254).optional(),
   password: z.string().min(1).max(128),
-});
+}).superRefine(({ identifier, email }, context) => {
+  const value = identifier ?? email;
+  if (!value) {
+    context.addIssue({ code: 'custom', path: ['identifier'], message: 'Enter your email or account ID.' });
+  } else if (!z.string().email().safeParse(value).success && !/^[a-f\d]{24}$/i.test(value)) {
+    context.addIssue({ code: 'custom', path: ['identifier'], message: 'Enter a valid email address or account ID.' });
+  }
+}).transform(({ identifier, email, password }) => ({
+  identifier: identifier ?? email ?? '',
+  password,
+}));
 
 export const profileUpdateSchema = z.object({
   name: z.string().trim().min(2).max(100),
