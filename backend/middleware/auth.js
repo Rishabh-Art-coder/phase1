@@ -42,8 +42,8 @@ export function allowRoles(...roles) {
 export function setAuthCookie(res, token) {
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: env.NODE_ENV === "production",
+    sameSite: 'strict',
     path: '/',
   });
 }
